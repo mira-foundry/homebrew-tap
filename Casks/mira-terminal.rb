@@ -1,6 +1,6 @@
 # Homebrew cask for Mira Terminal. It lives in the tap repository mira-foundry/homebrew-tap (Casks/mira-terminal.rb),
-# so that `brew install --cask mira-foundry/tap/mira-terminal` works. Update `version` and both `sha256` after each
-# release : shasum -a 256 Mira-Terminal-macos-arm64.dmg Mira-Terminal-macos-x64.dmg
+# so that `brew install --cask mira-foundry/tap/mira-terminal` works. Its version and both sha256 follow the latest release
+# on their own (.github/workflows/update-cask.yml, every hour).
 cask "mira-terminal" do
   arch arm: "arm64", intel: "x64"
 

@@ -1,0 +1,36 @@
+name: Update the cask
+
+# Every hour, Casks/mira-terminal.rb follows the latest release of mira-foundry/mira-terminal: its version and the
+# sha256 of both .dmg files, read from the release itself. Nothing new: nothing is committed.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-cask
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Follow the latest release
+        run: |
+          rel=$(gh api repos/mira-foundry/mira-terminal/releases/latest)
+          v=$(jq -r '.tag_name' <<< "$rel"); v="${v#v}"
+          sha() { jq -r --arg n "Mira-Terminal-macos-$1.dmg" '.assets[] | select(.name == $n) | .digest' <<< "$rel" | sed 's/^sha256://'; }
+          arm=$(sha arm64); intel=$(sha x64)
+          if ! [[ "$arm" =~ ^[0-9a-f]{64}$ && "$intel" =~ ^[0-9a-f]{64}$ ]]; then echo "The release $v has no .dmg digests yet"; exit 0; fi
+          f=Casks/mira-terminal.rb
+          sed -i -E "s/^(  version \")[^\"]*\"/\1$v\"/; s/^(  sha256 arm: +\")[0-9a-f]{64}\"/\1$arm\"/; s/^( +intel: \")[0-9a-f]{64}\"/\1$intel\"/" "$f"
+          if git diff --quiet; then echo "Already at $v"; exit 0; fi
+          git config user.name "dump-addict"
+          git config user.email "222963761+dump-addict@users.noreply.github.com"
+          git commit -am "mira-terminal $v"
+          git push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
