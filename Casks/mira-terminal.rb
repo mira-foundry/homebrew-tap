@@ -4,9 +4,9 @@
 cask "mira-terminal" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.1.18"
-  sha256 arm:   "45c0361c3842303fe0c689ff550f8ba2882a13e1a756fc8e0094f198705e9074",
-         intel: "975df792f7484e98d834ae9f3a63294994a61db8970436d4fe4bc8b09bd2d3c8"
+  version "0.1.19"
+  sha256 arm:   "a1c6ea7068e6ccce4660d0e6cfccee735ddd2de78eccfcfb121fb36aebec4937",
+         intel: "fc7889495546f831b6a74a6e0e00bd0ed9adad896956364d291e9faea2d68d0e"
 
   url "https://github.com/mira-foundry/mira-terminal/releases/download/v#{version}/Mira-Terminal-macos-#{arch}.dmg"
   name "Mira Terminal"
